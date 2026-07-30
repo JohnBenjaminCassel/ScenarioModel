@@ -1,0 +1,18 @@
+model current absolutetime [2012, 1,1,1,1,1]
+
+stakeholder sk1.
+
+structure stateA (a) current according to sk1.
+structure stateB (b) current according to sk1.
+
+event aBecomesC
+   if $v contains [a]
+   then $v becomes (c) from (a)
+      within 5 hours.
+
+event bBecomesD 
+   if $v contains [b]
+   then $v comes (d) from (b)
+      within 5 days.
+
+end model

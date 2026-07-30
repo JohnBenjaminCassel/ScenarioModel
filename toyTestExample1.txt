@@ -1,0 +1,35 @@
+model 
+
+stakeholder sk1.
+
+action action1.
+
+structure state1 (a b c) current according to sk1.
+
+criteria crit1 maximize.
+
+event bToFOnA1 if $var contains [b, c] 
+		and $sk does [action1]
+	then $var becomes (f g) from (b c) 
+	with between 0.49 and 0.51 
+	according to sk1.
+
+event bToDOnA1 if $var contains [b, c] 
+		and $sk does [action1]
+	then $var becomes (d e) from (b c) 
+	with between 0.49 and 0.51 
+	according to sk1.
+
+depending bToDxorF 
+	on bToDOnA1 
+	mutually exclusive 
+	bToFOnA1 
+	according to sk1.
+
+impact upCrit1OnFToSk1 moderate rising crit1 to sk1 
+	if (f) according to sk1.
+
+
+anticipate sk1A1BC stakeholder sk1 will action1 when becomes (b c) according to sk1.
+
+end model
