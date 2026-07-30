@@ -1,0 +1,33 @@
+model
+
+stakeholder sk1.
+
+structure state1 (a b) current according to sk1.
+structure state2 (a c).
+
+
+event bToCIfALarge 
+	if $v contains [a,b]
+		and $v > [a,2]
+	then $v becomes (c) from (b)
+	according to sk1.
+
+event aIncreasesIfB
+	if $v contains [a,b]
+		and $v < [a,2]
+	then $v shifts a = a + 0.51
+	according to sk1.
+
+event aDecreasesIfC
+	if $v contains [a,c]
+	and $v > [a, 0]
+	then $v shifts a = a - 0.51
+	according to sk1.
+	
+event cToBIfASmall 
+	if $v contains [a,c]
+		and $v < [a, 0] 
+	then $v becomes (b) from (c)
+	according to sk1.	
+
+end model
